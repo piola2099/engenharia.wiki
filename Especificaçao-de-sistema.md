@@ -73,7 +73,8 @@ Frequência de Uso: A frequência de uso pode variar de uso diário a esporádic
 Nível de Instrução: Os usuários podem variar desde níveis de ensino médio até doutorado.
 
 ### 2.2.1	Diagramas de casos de uso (Modelo UML de Casos de Uso)
- (https://github.com/piola2099/engenharia/blob/683ddd1f71517fed701fd3e4e698bb3d6db7ff98/TL79QWCn3BtxAqHEpI6_K192AGCfX0pqheurhiXO2hAdTA7_NjkXq0xjHLXlqUPjocXvZfDpE6GrM7LUawu04t1zVSCx7rauPKElrcYiY7CJZHcoWd5upk3PQCYiujAPvOA64Iuud35GdzycWaexLoDAA7bVQb94-71mRGYRpItS73Hqil.png)
+
+![usecase](https://github.com/piola2099/engenharia/blob/683ddd1f71517fed701fd3e4e698bb3d6db7ff98/TL79QWCn3BtxAqHEpI6_K192AGCfX0pqheurhiXO2hAdTA7_NjkXq0xjHLXlqUPjocXvZfDpE6GrM7LUawu04t1zVSCx7rauPKElrcYiY7CJZHcoWd5upk3PQCYiujAPvOA64Iuud35GdzycWaexLoDAA7bVQb94-71mRGYRpItS73Hqil.png)
 @startuml
 
 actor "Idoso" as idoso
