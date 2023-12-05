@@ -164,11 +164,231 @@ stop
 
 @endmindmap
 
+### Diagrama de atividades
+
+![](https://www.plantuml.com/plantuml/img/NO_12i8m38RlUGgVOxjiYCXWWYXuhsjM0ci3QIiYVNZJeWSzvak__q-7c8oax3U0CbcENA0Hw6PsK-YXkr7CPgENaSCJPQ65E2hUSrZ9PJ5oHbbfKpG5NHgvOeo6TRwWevZg2s4dIld7cz7V1HD-qd3HtZtx7CWQY_ttdXsKqNeABSgo5EYEA1XgLQkk_ea39TRGCT6Z-Kh_FHWmsFhLDm00)
+@startuml
+
+|Idoso|
+start
+:LogIn;
+:VisualizarExercicios;
+:ConfigurarPerfil;
+:IniciarSessao;
+:RegistrarProgresso;
+:ConfigurarLembretes;
+:ConectarComunidade;
+|Idoso| 
+|Administrador|
+:GerenciarPerfis;
+:MonitorarAtividades;
+|Administrador|
+
+@enduml
+
+### Casos de uso Expandidos
+![](https://www.plantuml.com/plantuml/img/VPFFQjn03CRlynGYf-QG5-WX98HI5X9Okf2xuf5TDUEHaSOXsvAdoYFanQePxv-OGi4iivBr6-dxv1ihg6KUKmZO5L6us4GnkG0qu7ewXc_Zo9cjA4RHbiOQ2I5HNw08A0y_2qHMwWfB3lRCUKB54IRidd6WNTadWfeEeVvY7lp_pfaq8lm9i5m8LrVNyELUXas-XA-moTmnAXWPVxnd87yIs5Arhdbacp7nRzHlhwITrubLn2Cf92z0Y0JqwvZoNcsIp4-9R0swazppC2lgbhJdL24F4hddpZj929nxqH6xrb7qVgRstffow7n7PYYVHvapdiPPTRIk_q53qrktAeCwfK5EKPYMiC3UHRKv5NV6_WSyZtLFuvDIeIRFELpD4OteXbTzze09VSn_CTKzlPDnpXmnKgLiVOtyJdUyMkGQTSUqSvQpYsVavmnIrFcpsrKl2ivloxJmlvDIha8ryLkBv-NJWzJK9ZqHLe07DzL7GBqj_D8QjCN1GnXyfOy9R-wausVWMmWtb6FzCFu2)
+@startuml
+
+actor "Idoso" as idoso
+actor "Administrador" as admin
+
+left to right direction
+skinparam packageStyle rect
+
+rectangle Sistema {
+  idoso --> (LogIn) : Iniciar sesión en el sistema
+  idoso --> (VisualizarExercicios) : Ver lista de ejercicios disponibles
+  idoso --> (ConfigurarPerfil) : Modificar la información del perfil
+  idoso --> (IniciarSessao) : Iniciar una sesión de ejercicios
+  idoso --> (RegistrarProgresso) : Registrar progreso y resultados de ejercicios
+  idoso --> (ConfigurarLembretes) : Configurar recordatorios y alarmas
+  idoso --> (ConectarComunidade) : Participar en la comunidad y comunicarse con otros usuarios
+
+  admin --> (GerenciarPerfis) : Administrar perfiles de usuarios
+  admin --> (MonitorarAtividades) : Monitorar actividades y progreso de usuarios
+}
+
+@enduml
+
+### Modelo de classes de analise 
+![](https://www.plantuml.com/plantuml/img/ZLJBReCm4Bpp5LPFUJI7Nb4LfMeYDL8FLQEUAsDlg2FmehNffUg_TmsOG4Ybv1HsnZF3xfgDyv9yNHP9eWhfdDXhT2X-4Y5MHgV2M1_-MYmpWbGSF1cRXmfeUOPpi40uX2jm_AonpWe8pxBmDSc-yXljddHfh76Uf4QwmLOX4U2k0EK9hL5dqrxom79GobQiThKaWouLhrn-RDvktGGQ6aF4Ht42x_FgZu4byvIHT01dqCuwdtsRVPwA3B40QGCJCn_wipi1AJw3RcjSnU6v4MusxvnxDBWk2V8c1RqHvXmFBmpkHTK1gOWKLlf6eyDnXVPeScuulGDtJ4kFeGaJ4HgYNP3XYVLOavikwHdBsXgU_lIT8rLodbpIHuj7Njhkre07XU5sJuZ_2ewcCsicc8utw8hubKCN1ltcz3EuOH4rE4McOhAThc0SIQjp1FN5gx-LlhaA45tsPtqcruNdX5EjuJmckKgmJfv6mHgt5wJeo4BjdLwj5dsmlZIIJ-BLMJ1mzt3N3cnI7NLqWlPDJ98DM1q-BNy0)
+@startuml
+
+class Idoso {
+  -id: int
+  -nombre: String
+  -edad: int
+  -genero: String
+  -peso: double
+  -altura: double
+}
+
+class Administrador {
+  -id: int
+  -nombre: String
+  -correoElectronico: String
+}
+
+class Sistema {
+  -usuarios: List<Idoso>
+  -administradores: List<Administrador>
+  ______________________
+  +iniciarSesion(usuarioId: int): boolean
+  +obtenerEjerciciosDisponibles(): List<Ejercicio>
+  +registrarProgreso(usuarioId: int, progreso: Progreso): void
+  +configurarRecordatorios(usuarioId: int, recordatorios: List<Recordatorio>): void
+  +conectarComunidad(usuarioId: int): void
+  +agregarUsuario(usuario: Idoso): void
+  +eliminarUsuario(usuarioId: int): void
+  +agregarAdministrador(admin: Administrador): void
+  +eliminarAdministrador(adminId: int): void
+}
+
+class Ejercicio {
+  -id: int
+  -nombre: String
+  -descripcion: String
+}
+
+class Progreso {
+  -fecha: Date
+  -ejercicioId: int
+  -resultado: String
+}
+
+class Recordatorio {
+  -id: int
+  -mensaje: String
+  -fechaHora: Date
+}
+
+Idoso --* Progreso
+Idoso -- Recordatorio
+Sistema *-- "1" Idoso
+Sistema *-- "1" Administrador
+Sistema *-- "1" Ejercicio
+
+@enduml
+
+### Modelo de Domínio 
+![](https://www.plantuml.com/plantuml/img/ZP91JWCn34NtEONL_LoWgoArKZT85OW3k8axf6JiaPqi4EBkP3emfAX8NUR7__lPoSOoQYv3Scv4_uOzmMehG-Ge40XsPr8VVHI34HNXG6h2QF28xw9aA_Xm03wX6RnOGQssIG7eObX3v3mVM8QZqXgUiqRkPuq2jYKzCQbSbunaLGbIZebc1LCkYetswHQ0Xp1nMrOCedTZU54bsINoMOMZRn6Qy6KJTmS7Cgznh1Q-7NbGwUiEbyGJ-TSwsXRpzx3rigHSfxdjVwBA7Z3BVriVY0tFVx0kNVQYlvqkaJ-lrtKBrxNQTdFLiY4Eqx_v0W00)
 ### 2.2.2	Fluxos dos casos de uso (Casos de Uso Expandidos e Diagramas de Atividades)
 Nesta seção, descreveremos os fluxos dos casos de uso para o aplicativo ActiveAge.
+@startuml
 
+package "Dominio de Ejercicios para Personas Mayores" {
+  class Usuario {
+    -id: int
+    -nombre: String
+    -edad: int
+    -genero: String
+    -peso: double
+    -altura: double
+  }
+
+  class Administrador {
+    -id: int
+    -nombre: String
+    -correoElectronico: String
+  }
+
+  class Ejercicio {
+    -id: int
+    -nombre: String
+    -descripcion: String
+  }
+
+  class Progreso {
+    -fecha: Date
+    -resultado: String
+  }
+
+  class Recordatorio {
+    -id: int
+    -mensaje: String
+    -fechaHora: Date
+  }
+
+  Usuario -- Progreso
+  Usuario -- Recordatorio
+}
+
+@enduml
+
+### Diagrama de sequências 
+![](https://www.plantuml.com/plantuml/img/NP0n3i8m34NtdCBgpWKwe0fOEbTYTsk3B9L4YWqIn-4C7A4NemsaZTYS_v-__DEeORJxRNGE1miHgfQ2XWfGGPR9zU7k2UCJgaxK-8R9q-_is9lOx1rG6OZXX1Oq4OI6_QocO7cWyIzmVUQCLTXM4WcxVMPgQFqricA48JAn7mH7LlUp5p8lrt3cA1SP_jaCmAxCFHO8FARNA8H5xeocMsheM6LwUn0lCqte7F5ViqB8tGffQzUmf-NBFm00)
 Diagrama de Atividades:
 O diagrama de atividades representa o fluxo de trabalho ou o conjunto de ações que um usuário ou sistema segue para realizar uma tarefa ou função específica. Neste contexto do aplicativo ActiveAge, o diagrama de atividades demonstra o processo que um usuário segue ao interagir com o sistema para gerenciar seus compromissos e eventos.
+@startuml
+
+actor "Idoso" as idoso
+boundary "Sistema" as sistema
+entity "Base de Datos" as database
+
+activate idoso
+activate sistema
+activate database
+
+idoso -> sistema: Ingresar credenciales
+sistema -> database: Verificar credenciales
+database --> sistema: Credenciales válidas
+sistema --> idoso: Sesión iniciada
+
+deactivate idoso
+deactivate sistema
+deactivate database
+
+@enduml
+
+### Diagrama de estado 
+![](https://www.plantuml.com/plantuml/img/XP912i8m44NtESMiXLx0XLYAYXiHNOgBcAGoq2QIf2uKJ-KHl9X9ROlMeTrEt--VUMJkFBU-AWl63fCZ9CaCDYQjlD8U1PS6fh3MA91RzZkF9Cd1NZbyFJKRfdUA5tWBU2eyNb5oEHB8ZCxnNDaGsIgRO_77znVFbBLV-x1mgbSzwiu0siCNxg8irzBKbvYOCphyfvi7bcR6PJpQ-j7oL8Y1skPhJ3G6ws6ZaFPAnpkVOVmHIae6ieVUU8cQA2UAwFYgubQ6SCRB4neNdSsLbl5nlW40)
+@startuml
+
+[*] --> NoAutenticado : Iniciar
+NoAutenticado --> Autenticado : Iniciar Sesión
+Autenticado --> Autenticado : Realizar Actividad
+Autenticado --> Autenticado : Configurar Perfil
+Autenticado --> NoAutenticado : Cerrar Sesión
+
+state NoAutenticado {
+  [*] --> EsperandoInicioSesion : Esperando
+  EsperandoInicioSesion --> Autenticado : Iniciar Sesión
+}
+
+state Autenticado {
+  [*] --> EsperandoAccion : Esperando
+  EsperandoAccion --> RealizandoActividad : Realizar Actividad
+  EsperandoAccion --> ConfigurandoPerfil : Configurar Perfil
+  RealizandoActividad --> EsperandoAccion : Finalizar Actividad
+  ConfigurandoPerfil --> EsperandoAccion : Guardar Cambios
+}
+
+@enduml
+
+### Diagrama de componentes 
+![](https://www.plantuml.com/plantuml/img/RP51JWCn34NtEONfldVeK4RTG1SKgGl4mfEu49X9eh47a12dwX5wCUAq0WALiaZ-V_xwLXOiECeqzCPSEDhvG73RBk-QzUgw1TiZip49xGi-4imsdeK614Um8XP_s0UzjyyqMczzv1by681yxhVKDIaz03AyKOSfgRYXyTMxEEfGatflqMf6eJB2sQPHmKjaKkWA9NAn7GfsMLNtvh1tKnzBoYGKf0wQv6c86VZB_jGi7Btha-aikuxYToKs1ZhouIH9baupUUYu7CpdrGBVTpL-LQ_qgcZb_AjMkMUAV1gpeE3q6xy0)
+@startuml
+
+!define RECTANGLE class
+
+package "Sistema de Gestión de Ejercicios" {
+  
+  [WebApp] as webapp
+  [Servidor de Aplicación] as appserver
+  [Base de Datos] as database
+  [Módulo de Autenticación] as authmodule
+  [Módulo de Ejercicios] as exercisemodule
+  [Módulo de Notificaciones] as notificationmodule
+
+  webapp -- appserver
+  appserver -- database
+  appserver -- authmodule
+  appserver -- exercisemodule
+  appserver -- notificationmodule
+}
+
+@enduml
 
 Atividade Inicial:
 Esta é a atividade de início do processo.
