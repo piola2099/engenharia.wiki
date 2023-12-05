@@ -18,6 +18,48 @@ ActiveAge: aplicação para melhorar a saúde e o bem-estar de idosos
 
 A ActiveAge é uma aplicação inovadora que se dedica a aprimorar a qualidade de vida dos idosos, oferecendo uma solução abrangente para promover a saúde e o bem-estar em todas as fases do envelhecimento. Uma das características distintivas dessa aplicação é a capacidade de fornecer programas de exercícios personalizados, adaptados às necessidades individuais dos usuários. Cada programa é acompanhado de instruções detalhadas e vídeos demonstrativos, o que torna mais fácil para os idosos manterem-se ativos, independentemente de seu nível de condicionamento físico ou mobilidade.   
 Além disso, a ActiveAge vai além dos programas de exercícios, fornecendo lembretes uteis para garantir que as sessões de exercícios e os cuidados com a saúde sejam mantidos regularmente. Isso é particularmente importante, uma vez que a consistência desempenha um papel fundamental na melhoria da saúde e na prevenção de problemas relacionados á idade, como a perda de força e a mobilidade reduzida. A aplicação também oferece recursos para idosos usuários acompanharem seu progresso ao longo do tempo, o que é motivador e ajuda a manter o foco na saúde. Além disso, a ActiveAge oferece um espaço de comunidade, onde os idosos podem se conectar com outros membros para compartilhar experencias, dicas e obter apoio social. A criação de uma rede de apoio é crucial para o bem-estar mental e emocional, tornando a jornada de envelhecimento mais saudável, ativa e gratificante. Em última análise, a ActiveA	ge visa ser uma ferramenta vital para promover a independência, a mobilidade e a saúde geral dos idosos, contribuindo para uma vida mais longa e saudável.
+
+@enduml
+
+![usecase](https://github.com/piola2099/engenharia/blob/69d5db3a1865b024f43ad0ee9f641ba77667eea5/VLF1YXin3BtdAtGEx3zijjr2IfUM3UnTiPM9YYsvjYU4_PlIGsbXZxtiTNwi8yUPKYYz6EJtB3szUNDRAkOQMNp4j5gjOUCgdsWp4Dp00uMZPXIlWB33wTKJ42ZSKRovjuVWjS1sFhJCRzVmbehBF7sVlYbuX4qAxB2LCxg6dORn0k8-emmabI.png)
+
+@startmindmap
+
+* ActiveAge - Melhorando a Saúde e o Bem-Estar dos Idosos
+
+** Descrição da Aplicação
+*** Solução abrangente para idosos
+*** Exercícios personalizados
+*** Lembretes úteis
+
+** Recursos Principais
+*** Programas de exercícios personalizados
+**** Instruções detalhadas
+**** Vídeos demonstrativos
+*** Acompanhamento de progresso
+*** Conexão com a comunidade
+**** Compartilhando experiências
+**** Suporte social
+*** Registro de informações de saúde
+**** Monitoramento médico
+
+** Benefícios
+*** Promove independência
+*** Melhora mobilidade
+*** Bem-estar geral
+*** Reduz risco de quedas
+*** Apoio social
+
+** Design Amigável para Idosos
+*** Exercícios de baixo impacto
+*** Opções de acessibilidade
+*** Facilidade de uso da tecnologia
+
+** Resultados Desejados
+*** Vida mais longa e saudável
+*** Jornada de envelhecimento ativa e gratificante
+
+@endmindmap
  ## 1.2	Plataforma de desenvolvimento (O equipamento dos desenvolvedores e ferramentas de software)
 O desenvolvimento da aplicação ActiveAge utilizará as seguintes tecnologias e ferramentas:
 
@@ -121,48 +163,6 @@ else (No)
 endif
 
 stop
-
-@enduml
-
-![usecase](https://github.com/piola2099/engenharia/blob/69d5db3a1865b024f43ad0ee9f641ba77667eea5/VLF1YXin3BtdAtGEx3zijjr2IfUM3UnTiPM9YYsvjYU4_PlIGsbXZxtiTNwi8yUPKYYz6EJtB3szUNDRAkOQMNp4j5gjOUCgdsWp4Dp00uMZPXIlWB33wTKJ42ZSKRovjuVWjS1sFhJCRzVmbehBF7sVlYbuX4qAxB2LCxg6dORn0k8-emmabI.png)
-
-@startmindmap
-
-* ActiveAge - Melhorando a Saúde e o Bem-Estar dos Idosos
-
-** Descrição da Aplicação
-*** Solução abrangente para idosos
-*** Exercícios personalizados
-*** Lembretes úteis
-
-** Recursos Principais
-*** Programas de exercícios personalizados
-**** Instruções detalhadas
-**** Vídeos demonstrativos
-*** Acompanhamento de progresso
-*** Conexão com a comunidade
-**** Compartilhando experiências
-**** Suporte social
-*** Registro de informações de saúde
-**** Monitoramento médico
-
-** Benefícios
-*** Promove independência
-*** Melhora mobilidade
-*** Bem-estar geral
-*** Reduz risco de quedas
-*** Apoio social
-
-** Design Amigável para Idosos
-*** Exercícios de baixo impacto
-*** Opções de acessibilidade
-*** Facilidade de uso da tecnologia
-
-** Resultados Desejados
-*** Vida mais longa e saudável
-*** Jornada de envelhecimento ativa e gratificante
-
-@endmindmap
 
 ### Diagrama de atividades
 
